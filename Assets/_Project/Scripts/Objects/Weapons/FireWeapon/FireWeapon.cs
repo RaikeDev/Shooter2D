@@ -6,6 +6,7 @@ namespace _Project.Scripts.Objects
         [SerializeField, Min(1)] private int maxBullet;
         private int bulletsCount;
         [SerializeField] private Bullet bulletPrefab;
+        [SerializeField] private Material projectileRenderMaterial;
         [SerializeField] private Transform firePoint;
         [SerializeField] private Vector2 muzzleOffset;
         [SerializeField] private SpriteRenderer weaponSpriteRenderer;
@@ -67,6 +68,11 @@ namespace _Project.Scripts.Objects
             Quaternion rotation = firePoint.rotation * Quaternion.Euler(0f, 0f, angle);
             Vector3 spawnPosition = firePoint.TransformPoint(muzzleOffset);
             Bullet bullet = Instantiate(bulletPrefab, spawnPosition, rotation);
+            if (projectileRenderMaterial != null && bullet.TryGetComponent(out SpriteRenderer sprite))
+            {
+                sprite.sharedMaterial = projectileRenderMaterial;
+                sprite.allowOcclusionWhenDynamic = false;
+            }
             Collider2D shooterCollider = GetComponentInParent<Collider2D>();
             Collider2D bulletCollider = bullet.GetComponent<Collider2D>();
             if (shooterCollider != null && bulletCollider != null) Physics2D.IgnoreCollision(bulletCollider, shooterCollider);

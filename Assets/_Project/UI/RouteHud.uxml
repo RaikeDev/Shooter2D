@@ -17,6 +17,9 @@
             <ui:Label text="ВЫХОД" class="route-marker-label" picking-mode="Ignore" />
             <ui:VisualElement class="route-marker-point" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:Label text="WASD / стрелки — движение    ·    E / Y — дверь" class="route-controls" picking-mode="Ignore" />
+        <ui:VisualElement class="route-controls" picking-mode="Ignore">
+            <ui:Label text="Геймпад · левый стик — ходьба · правый — прицел · X / □ — атака · Y / △ — дверь" picking-mode="Ignore" />
+            <ui:Label text="WASD / стрелки — ходьба · курсор — прицел · ЛКМ / Enter — атака · E — дверь" picking-mode="Ignore" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

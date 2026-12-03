@@ -56,7 +56,7 @@ namespace _Project.Scripts.Levels
                 door.Unlock();
                 cardMarker.style.display = DisplayStyle.None;
                 doorMarker.AddToClassList("route-marker--active");
-                objective.text = "Откройте дверь · E / Y";
+                objective.text = "Откройте дверь";
             }
             else if (contact == exit && hasCard && (doorOpened || door.IsOpen) && !loadingResult)
             {

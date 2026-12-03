@@ -61,11 +61,17 @@
 .route-controls {
     position: absolute;
     bottom: 14px;
+    max-width: 94%;
     margin: 0;
     padding: 6px 12px;
     background-color: rgba(15, 23, 24, 0.96);
     color: #e0e8e2;
     font-size: 15px;
+}
+
+.route-controls .unity-label {
+    white-space: normal;
+    -unity-text-align: middle-center;
 }
 
 .result-screen {

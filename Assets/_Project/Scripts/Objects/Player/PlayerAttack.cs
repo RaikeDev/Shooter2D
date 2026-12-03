@@ -14,7 +14,12 @@ namespace _Project.Scripts.Objects.Player
         [SerializeField] private Transform aimPivot;
 
         private bool pickupFacing;
+        private bool gamepadAim;
         private Sibir128Character character;
+        private InputAction lookAction;
+        private Vector2 aimDirection = Vector2.right;
+
+        private Vector3 AimOrigin => aimPivot != null ? aimPivot.position : transform.position;
 
         public void SetPickupFacing(Vector2 direction)
         {
@@ -33,14 +38,16 @@ namespace _Project.Scripts.Objects.Player
 
         private void OnEnable()
         {
-            if (attackAction != null)
-                attackAction.action.Enable();
+            attackAction?.action?.Enable();
+            lookAction?.Enable();
         }
 
         private void OnDisable()
         {
-            if (attackAction != null)
-                attackAction.action.Disable();
+            attackAction?.action?.Disable();
+            lookAction?.Disable();
+            if (gamepadAim && !pickupFacing)
+                character?.ClearFacingOverride();
         }
 
         private void Update()
@@ -49,33 +56,80 @@ namespace _Project.Scripts.Objects.Player
             if (axeVisual != null && axeVisual.activeSelf != showAxe)
                 axeVisual.SetActive(showAxe);
             
-            if (pickupFacing) return;
+            if (pickupFacing)
+                return;
 
-            if (Mouse.current == null || aimCamera == null || aimPivot == null) return;
-            
-            Vector2 mousePosition = Mouse.current.position.ReadValue();
-            Ray ray = aimCamera.ScreenPointToRay(mousePosition);
-            Plane aimPlane = new Plane(Vector3.forward, aimPivot.position);
-
-            if (!aimPlane.Raycast(ray, out float distance)) return;
-
-            Vector2 direction = ray.GetPoint(distance) - aimPivot.position;
-           
-            if (direction.sqrMagnitude < 0.0001f) return;
-            
-            direction.Normalize();
-            
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            
-            aimPivot.rotation = Quaternion.Euler(0f, 0f, angle);
-            
-            if (attackAction ==null || weapon == null) return;
-            if (attackAction.action.WasPressedThisFrame() || (weapon is MachineGun && attackAction.action.IsPressed())) weapon.Attack(direction);
+            InputAction attack = attackAction?.action;
+            UpdateAim(attack);
+            if (weapon != null && attack != null &&
+                (attack.WasPressedThisFrame() || (weapon is MachineGun && attack.IsPressed())))
+                weapon.Attack(aimDirection);
         }
-        
+
+        private void UpdateAim(InputAction attack)
+        {
+            bool wasGamepadAim = gamepadAim;
+            Mouse mouse = Mouse.current;
+            Vector2 stick = lookAction?.activeControl?.device is Gamepad
+                ? lookAction.ReadValue<Vector2>()
+                : Vector2.zero;
+
+            if (stick.sqrMagnitude > 0.0001f)
+            {
+                gamepadAim = true;
+                aimDirection = stick.normalized;
+                if (aimCamera != null)
+                {
+                    Vector2 screenOrigin = aimCamera.WorldToScreenPoint(AimOrigin);
+                    // Match the stick's screen direction when the camera is tilted.
+                    aimDirection = DirectionToScreenPoint(screenOrigin + 100f * aimDirection, aimDirection);
+                }
+            }
+            else if (mouse != null && (mouse.delta.ReadValue() != Vector2.zero || mouse.leftButton.wasPressedThisFrame))
+            {
+                gamepadAim = false;
+            }
+            else if (attack?.activeControl?.device is Gamepad && attack.WasPressedThisFrame())
+            {
+                gamepadAim = true;
+            }
+
+            if (!gamepadAim && mouse != null)
+                aimDirection = DirectionToScreenPoint(mouse.position.ReadValue(), aimDirection);
+
+            if (aimPivot != null)
+            {
+                float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
+                aimPivot.rotation = Quaternion.Euler(0f, 0f, angle);
+            }
+
+            if (gamepadAim)
+                character?.OverrideFacing(aimDirection);
+            else if (wasGamepadAim)
+                character?.ClearFacingOverride();
+        }
+
+        private Vector2 DirectionToScreenPoint(Vector2 screenPosition, Vector2 fallback)
+        {
+            if (aimCamera == null)
+                return fallback;
+
+            Vector3 origin = AimOrigin;
+            Ray ray = aimCamera.ScreenPointToRay(screenPosition);
+            var plane = new Plane(Vector3.forward, origin);
+            if (!plane.Raycast(ray, out float distance))
+                return fallback;
+
+            Vector2 direction = ray.GetPoint(distance) - origin;
+            return direction.sqrMagnitude > 0.0001f ? direction.normalized : fallback;
+        }
+
         private void Awake()
         {
             character = GetComponent<Sibir128Character>();
+            lookAction = attackAction?.action?.actionMap?.FindAction("Look");
+            if (aimPivot != null && ((Vector2)aimPivot.right).sqrMagnitude > 0.0001f)
+                aimDirection = ((Vector2)aimPivot.right).normalized;
         }
 
         private void Start()

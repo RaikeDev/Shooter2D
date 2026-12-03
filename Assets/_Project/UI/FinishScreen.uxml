@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="LevelRoute.uss" />
+    <ui:VisualElement class="result-screen">
+        <ui:VisualElement class="result-panel">
+            <ui:Label text="ПОБЕДА" class="result-title" />
+            <ui:Label text="Вы добрались до выхода." class="result-detail" />
+            <ui:Button name="replay" text="Пройти снова" class="result-replay" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

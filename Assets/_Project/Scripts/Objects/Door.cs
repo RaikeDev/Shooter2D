@@ -12,12 +12,15 @@ namespace _Project.Scripts.Objects
         [SerializeField] private BoxCollider2D openLeafCollider;
         [SerializeField] private SpriteRenderer openLeafVisual;
         [SerializeField] private bool preventClosingOnPlayer;
+        [SerializeField] private bool locked;
 
         private readonly List<Collider2D> occupants = new();
 
         internal bool IsOpen => !blockingCollider.enabled;
         internal BoxCollider2D ClosedBarrier => blockingCollider;
         internal SpriteRenderer Visual => doorSprite;
+
+        internal void Unlock() => locked = false;
 
         private void Awake()
         {
@@ -27,6 +30,9 @@ namespace _Project.Scripts.Objects
 
         public void openDoor()
         {
+            if (locked)
+                return;
+
             if (openLeafCollider != null)
             {
                 if (ContainsPlayer(openLeafCollider))

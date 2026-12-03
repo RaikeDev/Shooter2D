@@ -1,0 +1,112 @@
+.route-hud,
+.result-screen {
+    flex-grow: 1;
+    color: #f0f3eb;
+    align-items: center;
+}
+
+.route-objective {
+    margin-top: 20px;
+    min-width: 324px;
+    padding: 11px 22px 13px;
+    border-left-width: 3px;
+    border-left-color: #e7bd72;
+    background-color: rgba(15, 23, 24, 0.96);
+}
+
+.route-caption {
+    color: #e7bd72;
+    font-size: 13px;
+    letter-spacing: 2px;
+    -unity-font-style: bold;
+}
+
+.route-instruction {
+    font-size: 24px;
+    -unity-font-style: bold;
+}
+
+.route-marker {
+    position: absolute;
+    align-items: center;
+    translate: -50% -100%;
+}
+
+.route-marker-label {
+    margin: 0 0 7px;
+    padding: 4px 8px;
+    background-color: rgba(15, 23, 24, 0.96);
+    color: #dde4de;
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.route-marker-point {
+    width: 10px;
+    height: 10px;
+    background-color: #a3b6b0;
+    rotate: 45deg;
+    translate: 0 50%;
+}
+
+.route-marker--active .route-marker-label {
+    color: #1b211f;
+    background-color: #e7bd72;
+}
+
+.route-marker--active .route-marker-point {
+    background-color: #e7bd72;
+}
+
+.route-controls {
+    position: absolute;
+    bottom: 14px;
+    margin: 0;
+    padding: 6px 12px;
+    background-color: rgba(15, 23, 24, 0.96);
+    color: #e0e8e2;
+    font-size: 15px;
+}
+
+.result-screen {
+    justify-content: center;
+    background-color: #111b1d;
+}
+
+.result-panel {
+    width: 88%;
+    max-width: 530px;
+    padding: 33px 28px;
+    align-items: center;
+    border-top-width: 3px;
+    border-top-color: #e7bd72;
+    background-color: #202e30;
+}
+
+.result-title {
+    margin: 0;
+    color: #e7bd72;
+    font-size: 54px;
+    letter-spacing: 4px;
+    -unity-font-style: bold;
+}
+
+.result-detail {
+    margin: 6px 0 25px;
+    font-size: 21px;
+}
+
+.result-replay {
+    min-width: 210px;
+    min-height: 48px;
+    margin: 0;
+    background-color: #e7bd72;
+    color: #161d1c;
+    font-size: 19px;
+    -unity-font-style: bold;
+}
+
+.result-replay:hover,
+.result-replay:focus {
+    background-color: #f8d59b;
+}

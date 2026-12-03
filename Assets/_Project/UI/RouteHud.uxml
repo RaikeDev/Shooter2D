@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="LevelRoute.uss" />
+    <ui:VisualElement class="route-hud" picking-mode="Ignore">
+        <ui:VisualElement class="route-objective" picking-mode="Ignore">
+            <ui:Label text="ЦЕЛЬ" class="route-caption" picking-mode="Ignore" />
+            <ui:Label name="objective" text="Подберите карту доступа" class="route-instruction" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="card-marker" class="route-marker route-marker--active" picking-mode="Ignore">
+            <ui:Label text="КАРТА ДОСТУПА" class="route-marker-label" picking-mode="Ignore" />
+            <ui:VisualElement class="route-marker-point" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="door-marker" class="route-marker" picking-mode="Ignore">
+            <ui:Label text="ДВЕРЬ" class="route-marker-label" picking-mode="Ignore" />
+            <ui:VisualElement class="route-marker-point" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="exit-marker" class="route-marker" picking-mode="Ignore">
+            <ui:Label text="ВЫХОД" class="route-marker-label" picking-mode="Ignore" />
+            <ui:VisualElement class="route-marker-point" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label text="WASD / стрелки — движение    ·    E / Y — дверь" class="route-controls" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -42,7 +42,7 @@ namespace _Project.Scripts.Levels
         private void LateUpdate()
         {
             Vector2 feet = transform.position;
-            int next = IsBehind(solidCover, feet) ? 2 : IsBehind(furniture, feet) ? 1 : 0;
+            int next = IsBehind(solidCover, feet, solid: true) ? 2 : IsBehind(furniture, feet) ? 1 : 0;
             SpriteRenderer mask = FindDoorCover(feet) ?? FindSpriteCover(feet);
             if (next != coverMode || mask != null || usingDoorMask)
                 UpdateVisuals(next, mask);
@@ -92,15 +92,17 @@ namespace _Project.Scripts.Levels
             return null;
         }
 
-        private static bool IsBehind(BoxCollider2D[] obstacles, Vector2 feet)
+        private static bool IsBehind(BoxCollider2D[] obstacles, Vector2 feet, bool solid = false)
         {
+            float margin = solid ? 0f : LateralMargin;
             foreach (BoxCollider2D item in obstacles)
             {
                 if (item == null || !item.isActiveAndEnabled)
                     continue;
                 Bounds bounds = item.bounds;
-                if (feet.y >= bounds.center.y && feet.y < bounds.max.y + MaxProjectedReach &&
-                    feet.x > bounds.min.x - LateralMargin && feet.x < bounds.max.x + LateralMargin)
+                float rear = solid ? bounds.max.y : bounds.center.y;
+                if (feet.y >= rear && feet.y < bounds.max.y + MaxProjectedReach &&
+                    feet.x > bounds.min.x - margin && feet.x < bounds.max.x + margin)
                     return true;
             }
             return false;

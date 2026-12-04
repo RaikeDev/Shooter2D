@@ -10,6 +10,7 @@ namespace _Project.Scripts.Objects
         [SerializeField] private Vector2 muzzleOffset;
         [SerializeField] private SpriteRenderer weaponSpriteRenderer;
         [SerializeField] private Sprite pickupSprite;
+        [SerializeField] private LayerMask shotBlockers;
         public Sprite PickupSprite => pickupSprite;
         public SpriteRenderer EquippedVisual => weaponSpriteRenderer;
         
@@ -66,6 +67,7 @@ namespace _Project.Scripts.Objects
         {
             Quaternion rotation = firePoint.rotation * Quaternion.Euler(0f, 0f, angle);
             Vector3 spawnPosition = firePoint.TransformPoint(muzzleOffset);
+            if (Physics2D.Linecast(transform.position, spawnPosition, shotBlockers)) return;
             Bullet bullet = Instantiate(bulletPrefab, spawnPosition, rotation);
             Collider2D shooterCollider = GetComponentInParent<Collider2D>();
             Collider2D bulletCollider = bullet.GetComponent<Collider2D>();

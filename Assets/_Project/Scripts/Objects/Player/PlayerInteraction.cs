@@ -79,8 +79,13 @@ namespace _Project.Scripts.Objects.Player
                 nearestPickup = null;
             }
 
-            if (nearDoor != null) nearDoor.ToggleDoor();
-            if (nearestPickup == null) return;
+            if (nearestPickup == null)
+            {
+                if (nearDoor != null)
+                    nearDoor.ToggleDoor();
+
+                return;
+            }
             
             PlayerAttack playerAttack = GetComponent<PlayerAttack>();
             FireWeapon newWeapon = nearestPickup.Weapon;

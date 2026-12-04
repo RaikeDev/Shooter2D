@@ -442,6 +442,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Objects.Player.WeaponPickup
   weapon: {fileID: 1711335879}
+  pistolGripLocal: {x: 0.035, y: -0.105}
 --- !u!1 &127971112
 GameObject:
   m_ObjectHideFlags: 0
@@ -670,7 +671,7 @@ GameObject:
   - component: {fileID: 703662462}
   - component: {fileID: 703662461}
   - component: {fileID: 703662460}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1048,6 +1049,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Objects.Player.WeaponPickup
   weapon: {fileID: 1711335880}
+  pistolGripLocal: {x: 0.035, y: -0.105}
 --- !u!61 &1184682897
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1587,7 +1589,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Objects.Player.PlayerAttack
   attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  weapon: {fileID: 1711335876}
+  weapon: {fileID: 1711335879}
   axeVisual: {fileID: 127971112}
   aimCamera: {fileID: 1227472820}
   aimPivot: {fileID: 869325840}
@@ -1610,6 +1612,9 @@ MonoBehaviour:
   muzzleOffset: {x: 0, y: -0.1}
   weaponSpriteRenderer: {fileID: 709514997}
   pickupSprite: {fileID: 6716020034259297413, guid: 84bc2aadcc0e94ece823c47518a83e60, type: 3}
+  shotBlockers:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &1711335879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1629,6 +1634,9 @@ MonoBehaviour:
   muzzleOffset: {x: 0.3, y: -0.1}
   weaponSpriteRenderer: {fileID: 709514997}
   pickupSprite: {fileID: 2479994051355209481, guid: 79d4823997df74bd7a4ac8e3c6a171d8, type: 3}
+  shotBlockers:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &1711335880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1648,6 +1656,9 @@ MonoBehaviour:
   muzzleOffset: {x: 0, y: -0.1}
   weaponSpriteRenderer: {fileID: 709514997}
   pickupSprite: {fileID: -8586741655736143659, guid: 2c20f4b1acc534ed1bf3aaf5942308cb, type: 3}
+  shotBlockers:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &1828587729
 GameObject:
   m_ObjectHideFlags: 0
@@ -1755,6 +1766,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Project.Scripts.Objects.Player.WeaponPickup
   weapon: {fileID: 1711335878}
+  pistolGripLocal: {x: 0.035, y: -0.105}
 --- !u!61 &1828587733
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -12,6 +12,7 @@ namespace _Project.Scripts.Objects.Player
         [SerializeField] private GameObject axeVisual;
         [SerializeField] private Camera aimCamera;
         [SerializeField] private Transform aimPivot;
+        [SerializeField] private InputActionReference reloadAction;
 
         private bool pickupFacing;
         private Sibir128Character character;
@@ -33,12 +34,14 @@ namespace _Project.Scripts.Objects.Player
 
         private void OnEnable()
         {
+            reloadAction?.action.Enable();
             if (attackAction != null)
                 attackAction.action.Enable();
         }
 
         private void OnDisable()
         {
+            reloadAction?.action.Disable();
             if (attackAction != null)
                 attackAction.action.Disable();
         }
@@ -51,6 +54,13 @@ namespace _Project.Scripts.Objects.Player
             
             if (pickupFacing) return;
 
+            if (weapon is FireWeapon gun &&
+                reloadAction != null &&
+                reloadAction.action.WasPressedThisFrame())
+            {
+                gun.reload();
+            }
+            
             if (Mouse.current == null || aimCamera == null || aimPivot == null) return;
             
             Vector2 mousePosition = Mouse.current.position.ReadValue();

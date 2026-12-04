@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace _Project.Scripts.Levels
 {
@@ -15,13 +16,22 @@ namespace _Project.Scripts.Levels
         [SerializeField] private Rect cameraBounds;
         [SerializeField] private GameObject exitReadyLight;
         [SerializeField] private GameObject exitCompleteLight;
+        [SerializeField] private BunkerRouteHud routeHud;
+        [SerializeField] private Transform checkpoint;
+        [SerializeField] private Transform exit;
+        [SerializeField] private BunkerPowerConsole powerConsole;
+        [SerializeField] private string nextScene;
 
         private Vector2 respawnPoint;
         private Vector3 cameraVelocity;
         private bool checkpointReached;
+        private bool exitShown;
         private bool finished;
         private bool pendingRespawn;
         private float ignoreHazardsUntil;
+
+        private bool CanExit => powerConsole != null ? powerConsole.IsPowered : checkpointReached;
+        private bool IsLastLevel => string.IsNullOrEmpty(nextScene);
 
         public void Configure(Rigidbody2D actor, Camera camera, Vector2 spawn, Rect bounds,
             GameObject readyLight, GameObject completeLight)
@@ -41,15 +51,33 @@ namespace _Project.Scripts.Levels
             InitializeView();
         }
 
+        private void Start()
+        {
+            exitReadyLight.SetActive(false);
+            routeHud.Initialize(viewCamera, IsLastLevel ? "ЛАБОРАТОРИЯ" : "БУНКЕР");
+            if (powerConsole != null)
+                routeHud.ShowObjective("Восстановите питание лаборатории клавишей E", "ЩИТОК", powerConsole.transform);
+            else
+                routeHud.ShowObjective("Доберитесь до контрольной точки", "КОНТРОЛЬНАЯ ТОЧКА", checkpoint);
+        }
+
         private void Update()
         {
-            if (player == null)
+            if (player == null || finished)
                 return;
 
             // PlayerAttack must project the cursor using this frame's camera position.
             Vector3 target = CameraPosition(player.position);
             viewCamera.transform.position = Vector3.SmoothDamp(viewCamera.transform.position, target,
                 ref cameraVelocity, 0.16f);
+
+            if (!exitShown && CanExit)
+            {
+                exitShown = true;
+                exitReadyLight.SetActive(true);
+                routeHud.ShowObjective(IsLastLevel ? "Доберитесь до финального шлюза" : "Пройдите через шлюз в лабораторию",
+                    "ШЛЮЗ", exit);
+            }
         }
 
         private void LateUpdate()
@@ -154,12 +182,21 @@ namespace _Project.Scripts.Levels
 
         internal void ReachExit()
         {
-            if (finished)
+            if (finished || !CanExit)
                 return;
 
             finished = true;
             exitReadyLight.SetActive(false);
             exitCompleteLight.SetActive(true);
+
+            if (!IsLastLevel)
+            {
+                SceneManager.LoadSceneAsync(nextScene);
+                return;
+            }
+
+            player.gameObject.SetActive(false);
+            routeHud.ShowVictory();
         }
     }
 }

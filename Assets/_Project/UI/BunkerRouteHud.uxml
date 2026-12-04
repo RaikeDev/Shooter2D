@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="BunkerRoute.uss" />
+    <ui:VisualElement class="bunker-hud" picking-mode="Ignore">
+        <ui:VisualElement name="route-marker" class="bunker-marker" picking-mode="Ignore">
+            <ui:Label class="bunker-marker-text" picking-mode="Ignore" />
+            <ui:VisualElement class="bunker-marker-point" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="goal-header" class="bunker-goal" picking-mode="Ignore">
+            <ui:Label name="location" class="bunker-location" picking-mode="Ignore" />
+            <ui:Label name="objective" class="bunker-objective" picking-mode="Ignore" />
+            <ui:Label text="WASD / стрелки — движение · E — взаимодействие" class="bunker-controls" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="result" class="bunker-result" style="display: none;">
+            <ui:VisualElement class="bunker-result-panel">
+                <ui:Label name="result-title" text="ПОБЕДА" class="bunker-result-title" />
+                <ui:Label text="Питание восстановлено. Маршрут завершён." class="bunker-result-detail" />
+                <ui:Button name="replay" text="Пройти снова" class="bunker-replay" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

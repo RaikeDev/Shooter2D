@@ -1,0 +1,106 @@
+.bunker-hud {
+    flex-grow: 1;
+    color: #eff3ea;
+    align-items: flex-start;
+}
+
+.bunker-goal {
+    margin: 16px 0 0 18px;
+    max-width: 90%;
+    padding: 9px 16px;
+    background-color: rgba(15, 23, 24, 0.95);
+    border-left-width: 3px;
+    border-left-color: #e7bd72;
+}
+
+.bunker-location,
+.bunker-marker-text {
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+.bunker-location {
+    color: #e7bd72;
+}
+
+.bunker-objective {
+    font-size: 22px;
+    white-space: normal;
+    -unity-font-style: bold;
+}
+
+.bunker-controls {
+    color: #d3ded7;
+    font-size: 14px;
+    white-space: normal;
+}
+
+.bunker-marker {
+    position: absolute;
+    align-items: center;
+    translate: -50% -100%;
+}
+
+.bunker-marker-text {
+    margin: 0 0 6px;
+    padding: 4px 8px;
+    color: #1b211f;
+    background-color: #e7bd72;
+}
+
+.bunker-marker-point {
+    width: 10px;
+    height: 10px;
+    background-color: #e7bd72;
+    rotate: 45deg;
+    translate: 0 50%;
+}
+
+.bunker-result {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(17, 27, 29, 0.93);
+}
+
+.bunker-result-panel {
+    width: 88%;
+    max-width: 530px;
+    padding: 30px 28px;
+    align-items: center;
+    border-top-width: 3px;
+    border-top-color: #e7bd72;
+    background-color: #202e30;
+}
+
+.bunker-result-title {
+    color: #e7bd72;
+    font-size: 52px;
+    letter-spacing: 3px;
+    -unity-font-style: bold;
+}
+
+.bunker-result-detail {
+    margin-bottom: 22px;
+    font-size: 20px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.bunker-replay {
+    min-width: 210px;
+    min-height: 48px;
+    background-color: #e7bd72;
+    color: #161d1c;
+    font-size: 19px;
+    -unity-font-style: bold;
+}
+
+.bunker-replay:hover,
+.bunker-replay:focus {
+    background-color: #f8d59b;
+}

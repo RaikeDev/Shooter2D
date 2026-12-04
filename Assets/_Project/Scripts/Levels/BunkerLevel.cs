@@ -19,6 +19,7 @@ namespace _Project.Scripts.Levels
         [SerializeField] private BunkerRouteHud routeHud;
         [SerializeField] private Transform checkpoint;
         [SerializeField] private Transform exit;
+        [SerializeField] private BoxCollider2D ladderUseZone;
         [SerializeField] private BunkerPowerConsole powerConsole;
         [SerializeField] private string nextScene;
 
@@ -26,12 +27,14 @@ namespace _Project.Scripts.Levels
         private Vector3 cameraVelocity;
         private bool checkpointReached;
         private bool exitShown;
+        private bool ladderPromptShown;
         private bool finished;
         private bool pendingRespawn;
         private float ignoreHazardsUntil;
 
         private bool CanExit => powerConsole != null ? powerConsole.IsPowered : checkpointReached;
         private bool IsLastLevel => string.IsNullOrEmpty(nextScene);
+        private bool IsNearLadder => ladderUseZone != null && ladderUseZone.OverlapPoint(player.position);
 
         public void Configure(Rigidbody2D actor, Camera camera, Vector2 spawn, Rect bounds,
             GameObject readyLight, GameObject completeLight)
@@ -71,13 +74,21 @@ namespace _Project.Scripts.Levels
             viewCamera.transform.position = Vector3.SmoothDamp(viewCamera.transform.position, target,
                 ref cameraVelocity, 0.16f);
 
-            if (!exitShown && CanExit)
-            {
-                exitShown = true;
-                exitReadyLight.SetActive(true);
-                routeHud.ShowObjective(IsLastLevel ? "Доберитесь до финального шлюза" : "Пройдите через шлюз в лабораторию",
-                    "ШЛЮЗ", exit);
-            }
+            if (!CanExit)
+                return;
+
+            bool nearLadder = IsNearLadder;
+            if (exitShown && ladderPromptShown == nearLadder)
+                return;
+
+            exitShown = true;
+            ladderPromptShown = nearLadder;
+            exitReadyLight.SetActive(true);
+            if (IsLastLevel)
+                routeHud.ShowObjective("Доберитесь до финального шлюза", "ШЛЮЗ", exit);
+            else
+                routeHud.ShowObjective(nearLadder ? "Нажмите E, чтобы спуститься" : "Доберитесь до лестницы вниз",
+                    "ЛЕСТНИЦА ВНИЗ", nearLadder ? null : exit);
         }
 
         private void LateUpdate()
@@ -180,23 +191,34 @@ namespace _Project.Scripts.Levels
             viewCamera.transform.position = CameraPosition(respawnPoint);
         }
 
+        internal bool TryDescend()
+        {
+            if (IsLastLevel || !CanExit || !IsNearLadder)
+                return false;
+
+            if (!finished)
+            {
+                CompleteExit();
+                SceneManager.LoadSceneAsync(nextScene);
+            }
+            return true;
+        }
+
         internal void ReachExit()
         {
-            if (finished || !CanExit)
+            if (!IsLastLevel || finished || !CanExit)
                 return;
 
+            CompleteExit();
+            player.gameObject.SetActive(false);
+            routeHud.ShowVictory();
+        }
+
+        private void CompleteExit()
+        {
             finished = true;
             exitReadyLight.SetActive(false);
             exitCompleteLight.SetActive(true);
-
-            if (!IsLastLevel)
-            {
-                SceneManager.LoadSceneAsync(nextScene);
-                return;
-            }
-
-            player.gameObject.SetActive(false);
-            routeHud.ShowVictory();
         }
     }
 }

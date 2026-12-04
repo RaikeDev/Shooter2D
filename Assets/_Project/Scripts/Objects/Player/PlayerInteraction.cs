@@ -1,9 +1,13 @@
+using _Project.Scripts.Levels;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace _Project.Scripts.Objects.Player
 {
     public class PlayerInteraction : MonoBehaviour
     {
+        [SerializeField] private InputActionReference interaction;
+        [SerializeField] private BunkerLevel ladderExit;
+
         private Door nearDoor;
         private PistolPickupSequence pistolPickup;
 
@@ -12,8 +16,6 @@ namespace _Project.Scripts.Objects.Player
             if (!TryGetComponent(out pistolPickup))
                 pistolPickup = gameObject.AddComponent<PistolPickupSequence>();
         }
-        [SerializeField] private InputActionReference interaction;
-
         private void OnTriggerEnter2D(Collider2D other)
         {
             Door door = other.GetComponentInParent<Door>();
@@ -48,6 +50,9 @@ namespace _Project.Scripts.Objects.Player
                 return;
 
             if (pistolPickup.IsBusy)
+                return;
+
+            if (ladderExit != null && ladderExit.TryDescend())
                 return;
 
             Vector2 playerPosition = transform.position;

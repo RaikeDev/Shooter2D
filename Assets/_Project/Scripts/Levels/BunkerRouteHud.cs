@@ -35,6 +35,7 @@ namespace _Project.Scripts.Levels
             objective.text = text;
             markerText.text = destinationName;
             destination = target;
+            marker.style.display = target != null ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         internal void ShowVictory()

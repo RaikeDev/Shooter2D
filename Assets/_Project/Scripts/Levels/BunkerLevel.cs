@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace _Project.Scripts.Levels
 {
+    [DefaultExecutionOrder(-100)]
     public sealed class BunkerLevel : MonoBehaviour
     {
         [SerializeField] private Rigidbody2D player;
@@ -40,16 +41,24 @@ namespace _Project.Scripts.Levels
             InitializeView();
         }
 
+        private void Update()
+        {
+            if (player == null)
+                return;
+
+            // PlayerAttack must project the cursor using this frame's camera position.
+            Vector3 target = CameraPosition(player.position);
+            viewCamera.transform.position = Vector3.SmoothDamp(viewCamera.transform.position, target,
+                ref cameraVelocity, 0.16f);
+        }
+
         private void LateUpdate()
         {
             if (player == null)
                 return;
 
-            Vector3 target = CameraPosition(player.position);
             UpdateWallFaces();
             UpdateStairDoorLayer();
-            viewCamera.transform.position = Vector3.SmoothDamp(viewCamera.transform.position, target,
-                ref cameraVelocity, 0.16f);
         }
 
         private void InitializeView()

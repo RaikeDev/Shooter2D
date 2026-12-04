@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _Project.Scripts.Objects;
 using UnityEngine;
 
 namespace _Project.Scripts.Levels
@@ -12,6 +13,7 @@ namespace _Project.Scripts.Levels
             public MeshRenderer shade;
             public Rect[] footprint;
             public Vector2[] sightTargets;
+            public Door[] entrances = Array.Empty<Door>();
 
             [NonSerialized] internal float darkness;
         }
@@ -36,8 +38,9 @@ namespace _Project.Scripts.Levels
             rooms = zones;
         }
 
-        private void Start()
+        private void OnEnable()
         {
+            walls.Clear();
             foreach (Collider2D occluder in occluders)
                 if (occluder != null)
                     walls.Add(occluder);
@@ -55,9 +58,11 @@ namespace _Project.Scripts.Levels
         private void Refresh(bool immediate)
         {
             Vector2 position = player.position;
+            Room currentRoom = Array.Find(rooms, room => Contains(room, position));
             foreach (Room room in rooms)
             {
-                float target = CanSee(room, position) ? 0f : hiddenDarkness;
+                bool visible = room == currentRoom || HasOpenConnection(room, currentRoom) || CanSee(room, position);
+                float target = visible ? 0f : hiddenDarkness;
                 room.darkness = immediate ? target : Mathf.MoveTowards(room.darkness, target, Time.deltaTime / fadeSeconds);
                 room.shade.enabled = room.darkness > 0.001f;
                 if (room.shade.enabled)
@@ -68,12 +73,26 @@ namespace _Project.Scripts.Levels
             }
         }
 
-        private bool CanSee(Room room, Vector2 eye)
+        private static bool Contains(Room room, Vector2 position)
         {
             foreach (Rect area in room.footprint)
-                if (area.Contains(eye))
+                if (area.Contains(position))
                     return true;
+            return false;
+        }
 
+        private static bool HasOpenConnection(Room room, Room currentRoom)
+        {
+            if (currentRoom == null)
+                return false;
+            foreach (Door entrance in room.entrances)
+                if (entrance != null && entrance.IsOpen && Array.IndexOf(currentRoom.entrances, entrance) >= 0)
+                    return true;
+            return false;
+        }
+
+        private bool CanSee(Room room, Vector2 eye)
+        {
             foreach (Vector2 sample in room.sightTargets)
             {
                 if ((sample - eye).sqrMagnitude > glimpseDistance * glimpseDistance)

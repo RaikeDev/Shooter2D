@@ -8,6 +8,7 @@ namespace _Project.Scripts.Objects
         private int bulletsCount;
         [SerializeField, Min(0)] private int reserveAmmo;
         [SerializeField] private Bullet bulletPrefab;
+        [SerializeField] private Material projectileRenderMaterial;
         [SerializeField] private Transform firePoint;
         [SerializeField] private Vector2 muzzleOffset;
         [SerializeField] private SpriteRenderer weaponSpriteRenderer;
@@ -79,6 +80,11 @@ namespace _Project.Scripts.Objects
             Vector3 spawnPosition = firePoint.TransformPoint(muzzleOffset);
             if (Physics2D.Linecast(transform.position, spawnPosition, shotBlockers)) return;
             Bullet bullet = Instantiate(bulletPrefab, spawnPosition, rotation);
+            if (projectileRenderMaterial != null && bullet.TryGetComponent(out SpriteRenderer sprite))
+            {
+                sprite.sharedMaterial = projectileRenderMaterial;
+                sprite.allowOcclusionWhenDynamic = false;
+            }
             Collider2D shooterCollider = GetComponentInParent<Collider2D>();
             Collider2D bulletCollider = bullet.GetComponent<Collider2D>();
             if (shooterCollider != null && bulletCollider != null) Physics2D.IgnoreCollision(bulletCollider, shooterCollider);

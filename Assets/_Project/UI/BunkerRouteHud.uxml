@@ -8,7 +8,8 @@
         <ui:VisualElement name="goal-header" class="bunker-goal" picking-mode="Ignore">
             <ui:Label name="location" class="bunker-location" picking-mode="Ignore" />
             <ui:Label name="objective" class="bunker-objective" picking-mode="Ignore" />
-            <ui:Label text="WASD / стрелки — движение · E — взаимодействие" class="bunker-controls" picking-mode="Ignore" />
+            <ui:Label text="WASD / стрелки — ходьба · ЛКМ — выстрел · E — действие" class="bunker-controls" picking-mode="Ignore" />
+            <ui:Label text="Стики — ходьба и прицел · X / □ — выстрел · Y / △ — действие" class="bunker-controls" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="result" class="bunker-result" style="display: none;">
             <ui:VisualElement class="bunker-result-panel">

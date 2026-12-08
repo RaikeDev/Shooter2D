@@ -59,7 +59,7 @@ namespace _Project.Scripts.Levels
             exitReadyLight.SetActive(false);
             routeHud.Initialize(viewCamera, IsLastLevel ? "ЛАБОРАТОРИЯ" : "БУНКЕР");
             if (powerConsole != null)
-                routeHud.ShowObjective("Восстановите питание лаборатории клавишей E", "ЩИТОК", powerConsole.transform);
+                routeHud.ShowObjective("Восстановите питание лаборатории (E / Y)", "ЩИТОК", powerConsole.transform);
             else
                 routeHud.ShowObjective("Доберитесь до контрольной точки", "КОНТРОЛЬНАЯ ТОЧКА", checkpoint);
         }
@@ -87,7 +87,7 @@ namespace _Project.Scripts.Levels
             if (IsLastLevel)
                 routeHud.ShowObjective("Доберитесь до финального шлюза", "ШЛЮЗ", exit);
             else
-                routeHud.ShowObjective(nearLadder ? "Нажмите E, чтобы спуститься" : "Доберитесь до лестницы вниз",
+                routeHud.ShowObjective(nearLadder ? "Нажмите E или Y, чтобы спуститься" : "Доберитесь до лестницы вниз",
                     "ЛЕСТНИЦА ВНИЗ", nearLadder ? null : exit);
         }
 

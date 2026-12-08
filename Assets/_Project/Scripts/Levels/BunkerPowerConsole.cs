@@ -24,6 +24,8 @@ namespace _Project.Scripts.Levels
             poweredIndicators = powered;
         }
 
+        private void Awake() => restorePower.AddBinding("<Gamepad>/buttonNorth");
+
         private void OnEnable() => restorePower.Enable();
         private void OnDisable() => restorePower.Disable();
         private void OnDestroy() => restorePower.Dispose();
